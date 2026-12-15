@@ -3,8 +3,9 @@ FROM node:18@sha256:98218110d09c63b72376137860d1f30a4f61ce029d7de4caf2e8c00f3bcf
 ENV NODE_ENV=production
 ENV NEXT_OUTPUT_STANDALONE=true
 
-ADD https://github.com/cds-snc/static-content-lambda/raw/main/release/latest/lambda-static-server /lambda-static-server
-RUN chmod 755 /lambda-static-server
+RUN curl -fsSL -o /lambda-static-server https://github.com/cds-snc/static-content-lambda/raw/09d01357a3f13d95cd50ed201f0350c6f7ae701a/release/latest/lambda-static-server \
+    && echo "d8d507bd31c8df4be87e700e50ad7b26ae78903b53c0eed07f804d5af1512042  /lambda-static-server" | sha256sum -c - \
+    && chmod 755 /lambda-static-server
 
 COPY . /src
 WORKDIR /src
